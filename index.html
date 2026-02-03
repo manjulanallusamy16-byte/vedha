@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Charity Management System</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f4f6f8;
+        margin: 0;
+    }
+
+    header {
+        background: #1e3a8a;
+        color: white;
+        padding: 15px;
+        text-align: center;
+    }
+
+    section {
+        padding: 30px;
+    }
+
+    .card {
+        background: white;
+        padding: 20px;
+        margin-bottom: 20px;
+        border-radius: 6px;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+        color: #1e3a8a;
+    }
+
+    input, button {
+        width: 100%;
+        padding: 10px;
+        margin-top: 10px;
+    }
+
+    button {
+        background: #1e3a8a;
+        color: white;
+        border: none;
+        cursor: pointer;
+        border-radius: 4px;
+    }
+
+    button:hover {
+        background: #163172;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 15px;
+    }
+
+    table, th, td {
+        border: 1px solid #ddd;
+    }
+
+    th, td {
+        padding: 10px;
+        text-align: center;
+    }
+
+    th {
+        background: #1e3a8a;
+        color: white;
+    }
+
+    footer {
+        background: #1e3a8a;
+        color: white;
+        text-align: center;
+        padding: 10px;
+    }
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Charity Management System</h1>
+    <p>Donation Processing & Management</p>
+</header>
+
+<section>
+
+    <!-- Donation Form -->
+    <div class="card">
+        <h2>Make a Donation</h2>
+
+        <input type="text" id="donorName" placeholder="Donor Name">
+        <input type="number" id="donationAmount" placeholder="Donation Amount">
+        <button onclick="addDonation()">Donate</button>
+    </div>
+
+    <!-- Donation Summary -->
+    <div class="card">
+        <h2>Donation Summary</h2>
+        <p><strong>Total Donations:</strong> ₹<span id="totalAmount">0</span></p>
+    </div>
+
+    <!-- Donation Records -->
+    <div class="card">
+        <h2>Donation Records</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Donor Name</th>
+                    <th>Amount (₹)</th>
+                </tr>
+            </thead>
+            <tbody id="donationTable">
+            </tbody>
+        </table>
+    </div>
+
+</section>
+
+<footer>
+    <p>© 2026 Charity Management System</p>
+</footer>
+
+<script>
+    let totalDonation = 0;
+    let donationCount = 0;
+
+    function addDonation() {
+        let name = document.getElementById("donorName").value;
+        let amount = document.getElementById("donationAmount").value;
+
+        if (name === "" || amount === "" || amount <= 0) {
+            alert("Please enter valid donor name and amount");
+            return;
+        }
+
+        donationCount++;
+        totalDonation += parseInt(amount);
+
+        document.getElementById("totalAmount").innerText = totalDonation;
+
+        let table = document.getElementById("donationTable");
+        let row = table.insertRow();
+
+        row.insertCell(0).innerText = donationCount;
+        row.insertCell(1).innerText = name;
+        row.insertCell(2).innerText = amount;
+
+        document.getElementById("donorName").value = "";
+        document.getElementById("donationAmount").value = "";
+    }
+</script>
+
+</body>
+</html>
